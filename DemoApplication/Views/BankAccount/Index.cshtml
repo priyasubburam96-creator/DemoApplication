@@ -1,0 +1,321 @@
+@model IEnumerable<DemoApplication.Data.Entities.BankAccount>
+
+@{
+    ViewData["Title"] = "My Bank Accounts";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+    </style>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .btn-add {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .account-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .account-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .account-card.primary {
+            border: 3px solid #667eea;
+        }
+
+        .account-card.primary::before {
+            content: 'PRIMARY';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .bank-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .account-name {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .account-number {
+            font-size: 20px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .account-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .balance-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .balance-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .balance-amount {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            background: white;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-action:hover {
+            border-color: #667eea;
+            color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .btn-delete {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .btn-delete:hover {
+            background: #fff5f5;
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .no-accounts {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-accounts h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .no-accounts p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .alert {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    @Html.Partial("_NavigationHeader")
+
+    <div class="container">
+        <div class="header">
+            <h1>My Bank Accounts</h1>
+            <a asp-action="Create" class="btn-add">
+                <span>+</span> Add New Account
+            </a>
+        </div>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert">
+                @TempData["Message"]
+            </div>
+        }
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="accounts-grid">
+                @foreach (var account in Model)
+                {
+                    <div class="account-card @(account.IsPrimary ? "primary" : "")">
+                        <div class="bank-name">@account.BankName</div>
+                        <div class="account-name">@account.AccountName</div>
+                        <div class="account-number">**** **** **** @account.AccountNumber.Substring(Math.Max(0, account.AccountNumber.Length - 4))</div>
+                        
+                        <div class="balance-section">
+                            <div class="balance-label">Available Balance</div>
+                            <div class="balance-amount">@account.Balance.ToString("N2") @account.Currency</div>
+                        </div>
+
+                        <div class="account-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Account Type</span>
+                                <span class="detail-value">@account.AccountType</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">IFSC Code</span>
+                                <span class="detail-value">@account.IFSCCode ?? "N/A"</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Branch</span>
+                                <span class="detail-value">@account.BranchName ?? "N/A"</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Status</span>
+                                <span class="detail-value">@(account.IsActive ? "Active" : "Inactive")</span>
+                            </div>
+                        </div>
+
+                        <div class="card-actions">
+                            <a asp-action="Edit" asp-route-id="@account.Id" class="btn-action">Edit</a>
+                            @if (!account.IsPrimary)
+                            {
+                                <form asp-action="SetPrimary" asp-route-id="@account.Id" method="post" style="display: contents;">
+                                    <button type="submit" class="btn-action">Set Primary</button>
+                                </form>
+                            }
+                            <a asp-action="Delete" asp-route-id="@account.Id" class="btn-action btn-delete">Delete</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="no-accounts">
+                <h2>No Bank Accounts Yet</h2>
+                <p>Add your first bank account to get started</p>
+                <a asp-action="Create" class="btn-add">
+                    <span>+</span> Add Your First Account
+                </a>
+            </div>
+        }
+    </div>
+</body>
+</html>

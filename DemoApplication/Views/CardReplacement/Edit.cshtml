@@ -1,0 +1,278 @@
+@model DemoApplication.Models.CardReplacementViewModel
+
+@{
+    ViewData["Title"] = "Edit Card Replacement Request";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            width: 100%;
+            max-width: 700px;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @@keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-cancel {
+            width: 100%;
+            padding: 14px;
+            background: white;
+            color: #666;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+            display: block;
+            margin-top: 10px;
+        }
+
+        .btn-cancel:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .text-danger {
+            color: #dc3545;
+            font-size: 13px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .validation-summary {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .validation-summary ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+    @Html.Partial("_NavigationHeader")
+
+    <div class="container">
+        <div class="form-container">
+        <div class="header">
+            <h1>Edit Card Replacement Request</h1>
+            <p>Update your card replacement request details</p>
+        </div>
+
+        <form asp-action="Edit" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group">
+                <label asp-for="CardHolderName" class="form-label"></label>
+                <input asp-for="CardHolderName" class="form-control" placeholder="e.g., John Doe" />
+                <span asp-validation-for="CardHolderName" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="BankName" class="form-label"></label>
+                    <input asp-for="BankName" class="form-control" placeholder="e.g., HDFC Bank" />
+                    <span asp-validation-for="BankName" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="CardNumberLast4" class="form-label"></label>
+                    <input asp-for="CardNumberLast4" class="form-control" placeholder="e.g., 1234" maxlength="4" />
+                    <span asp-validation-for="CardNumberLast4" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="CardType" class="form-label"></label>
+                    <select asp-for="CardType" class="form-control">
+                        <option value="">Select Card Type</option>
+                        <option value="Debit Card">Debit Card</option>
+                        <option value="Credit Card">Credit Card</option>
+                        <option value="ATM Card">ATM Card</option>
+                        <option value="Prepaid Card">Prepaid Card</option>
+                    </select>
+                    <span asp-validation-for="CardType" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ReplacementReason" class="form-label"></label>
+                    <select asp-for="ReplacementReason" class="form-control">
+                        <option value="">Select Reason</option>
+                        <option value="Lost Card">Lost Card</option>
+                        <option value="Stolen Card">Stolen Card</option>
+                        <option value="Damaged Card">Damaged Card</option>
+                        <option value="Expired Card">Expired Card</option>
+                        <option value="Wrong Name">Wrong Name on Card</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <span asp-validation-for="ReplacementReason" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AdditionalNotes" class="form-label"></label>
+                <textarea asp-for="AdditionalNotes" class="form-control" placeholder="Any additional details about your request (optional)"></textarea>
+                <span asp-validation-for="AdditionalNotes" class="text-danger"></span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label asp-for="RequestStatus" class="form-label"></label>
+                    <select asp-for="RequestStatus" class="form-control">
+                        <option value="Pending">Pending</option>
+                        <option value="Approved">Approved</option>
+                        <option value="Rejected">Rejected</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                    <span asp-validation-for="RequestStatus" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="ContactPhone" class="form-label"></label>
+                    <input asp-for="ContactPhone" class="form-control" placeholder="+91XXXXXXXXXX" />
+                    <span asp-validation-for="ContactPhone" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="DeliveryAddress" class="form-label"></label>
+                <textarea asp-for="DeliveryAddress" class="form-control" placeholder="Enter your complete address for card delivery" style="min-height: 80px;"></textarea>
+                <span asp-validation-for="DeliveryAddress" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn-submit">Update Request</button>
+            <a asp-action="Index" class="btn-cancel">Cancel</a>
+        </form>
+    </div>
+    </div>
+</body>
+</html>

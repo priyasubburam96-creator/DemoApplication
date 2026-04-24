@@ -1,0 +1,333 @@
+@model IEnumerable<DemoApplication.Data.Entities.CardReplacement>
+
+@{
+    ViewData["Title"] = "Card Replacement Requests";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 700;
+        }
+
+        .btn-add {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-add:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .requests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .request-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .request-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .status-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-completed {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .bank-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .card-holder-name {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .card-number {
+            font-size: 20px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .request-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .detail-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .reason-section {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .reason-label {
+            font-size: 12px;
+            color: #999;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .reason-value {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-action {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #e1e1e1;
+            border-radius: 8px;
+            background: white;
+            color: #666;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-action:hover {
+            border-color: #667eea;
+            color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .btn-delete {
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .btn-delete:hover {
+            background: #fff5f5;
+            border-color: #ff6b6b;
+            color: #ff6b6b;
+        }
+
+        .no-requests {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .no-requests h2 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .no-requests p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .alert {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #c3e6cb;
+        }
+    </style>
+</head>
+<body>
+    @Html.Partial("_NavigationHeader")
+
+    <div class="container">
+        <div class="header">
+            <h1>Card Replacement Requests</h1>
+            <a asp-action="Create" class="btn-add">
+                <span>+</span> New Request
+            </a>
+        </div>
+
+        @if (TempData["Message"] != null)
+        {
+            <div class="alert">
+                @TempData["Message"]
+            </div>
+        }
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="requests-grid">
+                @foreach (var request in Model)
+                {
+                    <div class="request-card">
+                        <span class="status-badge status-@request.RequestStatus.ToLower()">@request.RequestStatus</span>
+                        <div class="bank-name">@request.BankName</div>
+                        <div class="card-holder-name">@request.CardHolderName</div>
+                        <div class="card-number">**** **** **** @request.CardNumberLast4</div>
+                        
+                        <div class="request-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Card Type</span>
+                                <span class="detail-value">@request.CardType</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Created</span>
+                                <span class="detail-value">@request.CreatedAt.ToString("yyyy-MM-dd")</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Contact Phone</span>
+                                <span class="detail-value">@request.ContactPhone</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Status</span>
+                                <span class="detail-value">@request.RequestStatus</span>
+                            </div>
+                        </div>
+
+                        <div class="reason-section">
+                            <div class="reason-label">Replacement Reason</div>
+                            <div class="reason-value">@request.ReplacementReason</div>
+                            @if (!string.IsNullOrEmpty(request.AdditionalNotes))
+                            {
+                                <div class="reason-label" style="margin-top: 10px;">Additional Notes</div>
+                                <div class="detail-value">@request.AdditionalNotes</div>
+                            }
+                        </div>
+
+                        <div class="card-actions">
+                            <a asp-action="Edit" asp-route-id="@request.Id" class="btn-action">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@request.Id" class="btn-action btn-delete">Delete</a>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="no-requests">
+                <h2>No Card Replacement Requests Yet</h2>
+                <p>Submit your first card replacement request</p>
+                <a asp-action="Create" class="btn-add">
+                    <span>+</span> Submit First Request
+                </a>
+            </div>
+        }
+    </div>
+</body>
+</html>
